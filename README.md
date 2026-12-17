@@ -1,4 +1,4 @@
-# 🚀 Job Match & Application Copilot
+# Job Match & Application Copilot
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)
@@ -27,6 +27,27 @@ Vue 3 (:5173) / Angular 20 (:4200)
           │
           ▼
 LangGraph + FastAPI Agent (:8000)  ◄── Gemini 2.5 Flash
+          │
+          ▼  (Streamable HTTP)
+    FastMCP Server (:8001)
+          │
+
+
+
+<a id="portugues"></a>
+## Português
+
+Cansado de adaptar o currículo manualmente ou enviar mensagens genéricas para recrutadores? O **Job Match & Application Copilot** é um copiloto de carreira full-stack com IA criado para tirar o trabalho pesado da busca por vagas. Cole a descrição de uma vaga (LinkedIn, Gupy, etc.) e ele cruza tudo com o seu **Perfil Mestre**, avalia sua aderência real, aponta as palavras-chave (ATS) que estão faltando e rascunha mensagens afiadas para recrutadores em **PT ou EN** — com respostas em streaming em tempo real. ⚡
+
+### Como tudo se conecta
+```text
+Vue 3 (:5173) / Angular 20 (:4200)
+          │
+          ▼  (Streaming SSE + CORS)
+     Go Gateway (:8080)
+          │
+          ▼
+Agente LangGraph + FastAPI (:8000)  ◄── Gemini 2.5 Flash
           │
           ▼  (Streamable HTTP)
     FastMCP Server (:8001)
