@@ -9,10 +9,11 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![n8n](https://img.shields.io/badge/n8n-Automation-EA4B71?logo=n8n&logoColor=white)
 
-[🇺🇸 English](#english) | [🇧🇷 Português](#português)
+[🇺🇸 English](#english) | [🇧🇷 Português](#portugues)
 
 ---
 
+<a id="english"></a>
 ## English
 
 Tired of manually tailoring your resume or sending generic messages to recruiters? **Job Match & Application Copilot** is a full-stack AI career copilot built to take the heavy lifting out of job hunting. Paste a job description (LinkedIn, Gupy, etc.), and it cross-references your **Master Profile**, evaluates your real fit, spots missing ATS keywords, and drafts sharp recruiter messages in **PT or EN** — streaming responses in real time. ⚡
