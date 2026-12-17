@@ -1,0 +1,52 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: job-copilot-n8n
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+
+  mcp-server:
+    build: ./mcp-server
+    container_name: job-copilot-mcp
+    ports:
+      - "8001:8001"
+    environment:
+      - N8N_WEBHOOK_URL=http://n8n:5678/webhook/job-saved
+    volumes:
+      - ./mcp-server/profile.sample.json:/app/profile.sample.json
+      - ./mcp-server/applications.json:/app/applications.json
+    depends_on:
+      - n8n
+    restart: unless-stopped
+
+  agent:
+    build: ./agent
+    container_name: job-copilot-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./agent/.env
+    environment:
+      - MCP_SERVER_URL=http://mcp-server:8001/mcp
+    depends_on:
+      - mcp-server
+    restart: unless-stopped
+
+  gateway:
+    build: ./gateway
+    container_name: job-copilot-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - AGENT_URL=http://agent:8000
+      - PORT=8080
+    depends_on:
+      - agent
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
+    external: true

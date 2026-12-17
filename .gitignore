@@ -1,0 +1,28 @@
+# Segredos / variáveis de ambiente
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node / Angular / Vue
+node_modules/
+dist/
+.angular/
+
+# Go
+gateway/gateway
+gateway/gateway.exe
+
+# Dados locais
+mcp-server/applications.json
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

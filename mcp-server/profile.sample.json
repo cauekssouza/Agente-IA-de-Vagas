@@ -1,0 +1,35 @@
+{
+  "name": "Seu Nome",
+  "headline": {
+    "pt": "Desenvolvedor de Software Júnior | Engenharia de Software",
+    "en": "Junior Software Developer | Software Engineering"
+  },
+  "summary": {
+    "pt": "Desenvolvedor formado em Engenharia de Software, com foco em aplicações web, APIs e agentes de IA.",
+    "en": "Software Engineering graduate focused on web applications, APIs, and AI agents."
+  },
+  "skills": [
+    "Python",
+    "Go",
+    "Angular",
+    "Vue 3",
+    "LangGraph",
+    "LangChain",
+    "MCP",
+    "Docker",
+    "SQL"
+  ],
+  "projects": [
+    {
+      "name": "TCC - Segurança em Prompts de IA",
+      "description": {
+        "pt": "Estudo sobre a relação entre especificidade de prompts e vulnerabilidades (CWE) em projetos de software gerados por IA.",
+        "en": "Study on the relationship between prompt specificity and CWE vulnerabilities in AI-generated software projects."
+      }
+    }
+  ],
+  "languages": [
+    "Português (Nativo)",
+    "Inglês (Avançado)"
+  ]
+}

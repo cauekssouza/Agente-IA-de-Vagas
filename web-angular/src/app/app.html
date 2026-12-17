@@ -1,0 +1,54 @@
+<div class="layout">
+  <aside class="sidebar">
+    <h1>Job Copilot</h1>
+    <p class="tag">App principal · Angular</p>
+
+    <label for="lang">Idioma de saída</label>
+    <select id="lang" [(ngModel)]="language">
+      <option value="auto">Auto-detectar</option>
+      <option value="pt">Português (PT-BR)</option>
+      <option value="en">English (EN)</option>
+    </select>
+
+    <button class="secondary" (click)="clearChat()" [disabled]="!messages().length">
+      Limpar conversa
+    </button>
+  </aside>
+
+  <main class="main">
+    <div class="chat-area">
+      @if (!messages().length) {
+        <div class="empty">
+          <h2>Analise uma vaga</h2>
+          <p>Cole a descrição completa da vaga (LinkedIn, Gupy, etc.) para ver aderência, keywords ATS e mensagem para recrutador.</p>
+        </div>
+      }
+
+      @for (msg of messages(); track $index) {
+        <div class="msg-row" [class.user]="msg.role === 'user'">
+          <div class="bubble">
+            @if (msg.status) {
+              <div class="status">{{ msg.status }}</div>
+            }
+            <pre>{{ msg.text }}</pre>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="composer">
+      <textarea
+        [(ngModel)]="message"
+        rows="4"
+        placeholder="Cole a descrição da vaga aqui..."
+      ></textarea>
+      <button (click)="sendMessage()" [disabled]="loading() || !message.trim()">
+        {{ loading() ? 'Analisando...' : 'Analisar vaga' }}
+      </button>
+    </div>
+  </main>
+</div>
