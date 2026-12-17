@@ -9,12 +9,9 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![n8n](https://img.shields.io/badge/n8n-Automation-EA4B71?logo=n8n&logoColor=white)
 
-[🇺🇸 English](#english) | [🇧🇷 Português](#portugues)
+**🇺🇸 English** | [🇧🇷 Português](README.pt-BR.md)
 
 ---
-
-<a id="english"></a>
-## English
 
 Tired of manually tailoring your resume or sending generic messages to recruiters? **Job Match & Application Copilot** is a full-stack AI career copilot built to take the heavy lifting out of job hunting. Paste a job description (LinkedIn, Gupy, etc.), and it cross-references your **Master Profile**, evaluates your real fit, spots missing ATS keywords, and drafts sharp recruiter messages in **PT or EN** — streaming responses in real time. ⚡
 
@@ -27,27 +24,6 @@ Vue 3 (:5173) / Angular 20 (:4200)
           │
           ▼
 LangGraph + FastAPI Agent (:8000)  ◄── Gemini 2.5 Flash
-          │
-          ▼  (Streamable HTTP)
-    FastMCP Server (:8001)
-          │
-
-
-
-<a id="portugues"></a>
-## Português
-
-Cansado de adaptar o currículo manualmente ou enviar mensagens genéricas para recrutadores? O **Job Match & Application Copilot** é um copiloto de carreira full-stack com IA criado para tirar o trabalho pesado da busca por vagas. Cole a descrição de uma vaga (LinkedIn, Gupy, etc.) e ele cruza tudo com o seu **Perfil Mestre**, avalia sua aderência real, aponta as palavras-chave (ATS) que estão faltando e rascunha mensagens afiadas para recrutadores em **PT ou EN** — com respostas em streaming em tempo real. ⚡
-
-### Como tudo se conecta
-```text
-Vue 3 (:5173) / Angular 20 (:4200)
-          │
-          ▼  (Streaming SSE + CORS)
-     Go Gateway (:8080)
-          │
-          ▼
-Agente LangGraph + FastAPI (:8000)  ◄── Gemini 2.5 Flash
           │
           ▼  (Streamable HTTP)
     FastMCP Server (:8001)
