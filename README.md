@@ -1,23 +1,34 @@
-# Job Match & Application Copilot
+# 🚀 Job Match & Application Copilot
 
-[English](#english) | [Português](#português)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agent-1C3C3C)
+![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-4285F4?logo=google&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vue.js&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-Automation-EA4B71?logo=n8n&logoColor=white)
+
+[🇺🇸 English](#english) | [🇧🇷 Português](#português)
 
 ---
 
 ## English
 
-Full-stack AI copilot to analyze job descriptions (LinkedIn/Gupy), evaluate fit against a Master Profile, suggest ATS keywords, and draft recruiter messages in PT/EN.
+Tired of manually tailoring your resume or sending generic messages to recruiters? **Job Match & Application Copilot** is a full-stack AI career copilot built to take the heavy lifting out of job hunting. Paste a job description (LinkedIn, Gupy, etc.), and it cross-references your **Master Profile**, evaluates your real fit, spots missing ATS keywords, and drafts sharp recruiter messages in **PT or EN** — streaming responses in real time. ⚡
 
-### Architecture
-- **`mcp-server/`** — FastMCP server exposing `get_master_profile`, `save_application`, and `list_applications` (Streamable HTTP on `:8001`) + n8n webhook integration.
-- **`agent/`** — LangGraph + FastAPI agent using Gemini 2.5 Flash connected to MCP tools, with SSE streaming (`:8000`).
-- **`gateway/`** — Go HTTP gateway handling CORS and unbuffered SSE proxying (`:8080`).
-- **`web-angular/`** — Main Angular 20 app (`:4200`).
-- **`web-vue/`** — Compact Vue 3 chat widget with quick prompts (`:5173`).
-- **`n8n`** — Automation workflows (`:5678`).
-
-### Running with Docker Compose
-1. Copy `agent/.env.example` to `agent/.env` and set your `GOOGLE_API_KEY`.
-2. Start backend services and n8n:
-   ```bash
-   docker compose up --build -d
+### How it flows
+```text
+Vue 3 (:5173) / Angular 20 (:4200)
+          │
+          ▼  (SSE Streaming + CORS)
+     Go Gateway (:8080)
+          │
+          ▼
+LangGraph + FastAPI Agent (:8000)  ◄── Gemini 2.5 Flash
+          │
+          ▼  (Streamable HTTP)
+    FastMCP Server (:8001)
+          │
+          ▼  (Webhook)
+       n8n (:5678)
